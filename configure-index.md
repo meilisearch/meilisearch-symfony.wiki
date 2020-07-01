@@ -60,3 +60,6 @@ meili_search:
 Then, define the `MEILI_PREFIX` variable in your `.env` file or your Apache/Nginx configuration. Symfony makes it easy to concatenate environment variables in the `.env` file.
 
 The following example uses the `APP_ENV` environment variable to create a search prefix:
+```yaml
+MEILI_PREFIX=app1_${APP_ENV}_
+```
