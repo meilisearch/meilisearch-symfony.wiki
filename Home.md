@@ -1,4 +1,4 @@
-MeiliSearch Symfony Bundle Documentation
+# MeiliSearch Symfony Bundle Documentation
 
 ## Introduction
 
