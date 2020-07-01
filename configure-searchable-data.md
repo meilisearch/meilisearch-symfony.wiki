@@ -42,8 +42,8 @@ Symfony will use the first Normalizer in the array to support your entity or for
 
 You have many choices on how to customize your records:
 * [Use annotations in entity/document](#using-annotations) (similar to how you did it with previous version of the bundle).
-* Write custom method in entity
-* Write custom Normalizer class
+* [Write custom method in entity](#using-normalize)
+* [Write custom Normalizer class](#using-a-custom-normalizer)
 
 ### Using annotations
 Probably the easiest way to choose which attribute to index is to use annotation. This feature relies on the built-in ObjectNormalizer and its group feature.
