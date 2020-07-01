@@ -4,7 +4,7 @@ MeiliSearch Symfony Bundle Documentation
 
 This bundle provides an easy way to integrate MeiliSearch into your Symfony application (using Doctrine). It allows you to index your data, keep it in sync, and search through it.
 
-### 🤖 Compatibility
+### Compatibility
 This package is compatible with the following MeiliSearch versions:
 - `v0.12.X`
 - `v0.11.X`
