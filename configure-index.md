@@ -30,3 +30,33 @@ meili_search:
     - name: comments
       class: App\Entity\Comment
 ```
+
+## Multi-environment setup
+Usually, you need different configurations per environment, so that you don’t work with production data while developing.
+
+### Prefix
+The first thing to do is to set a prefix per environment. You can do this by either creating an extra configuration file for your development environment, or rely on environment variables.
+
+### Configuration file
+Create a config file inside the `dev/` directory and override your default configuration.
+```yaml
+# config/packages/meili_search.yaml
+meili_search:
+  prefix: app_prod_
+```
+```yaml
+# config/packages/dev/meili_search.yaml
+meili_search:
+  prefix: app_dev_
+```
+
+### Environment variables
+In your config file, set the prefix as environment variable.
+```yaml
+meili_search:
+  prefix: %env(MEILI_PREFIX)%
+
+```
+Then, define the `MEILI_PREFIX` variable in your `.env` file or your Apache/Nginx configuration. Symfony makes it easy to concatenate environment variables in the `.env` file.
+
+The following example uses the `APP_ENV` environment variable to create a search prefix:
