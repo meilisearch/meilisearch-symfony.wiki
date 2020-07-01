@@ -74,3 +74,54 @@ meili_search:
 ```
 
 ## Indexing conditionally
+Most of the time, there are some of your items that you don't want to index. For instance, you may want to only index a post if it's published.
+
+In your configuration, you can specify when a post should be indexed via the `index_if` key. Because we rely on the [PropertyAccess component](https://symfony.com/doc/current/components/property_access.html) you can pass a method name, a class property name or even a nested key in an property array.
+
+The property must evaluate to `true` to index the entity and false to bypass indexing. If you’re updating an entity via doctrine and this property evaluates to false, the entity will be removed.
+
+### Example with a method or a property
+```yaml
+meili_search:
+  indices:
+    - name: posts
+      class: App\Entity\Post
+      index_if: isPublished
+```
+In this case, `isPublished` could be a method or a class property.
+
+With a method:
+```php
+class Post
+{
+    public function isPublished()
+    {
+        return !is_null($this->published_at);
+    }
+}
+```
+
+With a property:
+```php
+class Post
+{
+    public $isPublished = true;
+}
+```
+
+### Example with an array
+```yaml
+meili_search:
+  indices:
+    - name: posts
+      class: App\Entity\Post
+      index_if: config.indexable
+```
+
+In this case, the bundle will read this value.
+```php
+class Post
+{
+    public $config = ['indexable' => false];
+}
+```
