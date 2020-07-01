@@ -87,3 +87,111 @@ class Post
     }
 }
 ```
+
+### Using `normalize()`
+Another quick and easy way is to implement a dedicated method that will return the entity as an array. This feature relies on the `CustomNormalizer` that ships with the serializer component.
+
+Implement the `Symfony\Component\Serializer\Normalizer\NormalizableInterface` interface and write your normalize method.
+
+Example:
+```php
+<?php
+
+namespace App\Entity;
+
+use Symfony\Component\Serializer\Normalizer\NormalizableInterface;
+use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+
+class Post implements NormalizableInterface
+{
+    public function normalize(NormalizerInterface $serializer, $format = null, array $context = []): array
+    {
+        return [
+            'title' => $this->getTitle(),
+            'content' => $this->getContent(),
+            'comment_count' => $this->getComments()->count(),
+            'tags' => array_unique(array_map(function ($tag) {
+              return $tag->getName();
+            }, $this->getTags()->toArray())),
+
+            // Reuse the $serializer
+            'author' => $serializer->normalize($this->getAuthor(), $format, $context),
+            'published_at' => $serializer->normalize($this->getPublishedAt(), $format, $context),
+        ];
+    }
+}
+```
+
+#### Handle multiple formats
+In case you are already using this method for something else, like encoding entities into JSON for instance, you may want to use a different format for both use cases. You can rely on the format to return different arrays.
+
+```php
+public function normalize(NormalizerInterface $serializer, $format = null, array $context = []): array
+{
+    if (\MeiliSearch\Bundle\Searchable::NORMALIZATION_FORMAT === $format) {
+        return [
+            'title' => $this->getTitle(),
+            'content' => $this->getContent(),
+            'author' => $this->getAuthor()->getFullName(),
+        ];
+    }
+
+    // Or if it's not for search
+    return ['title' => $this->getTitle()];
+}
+```
+
+### Using a custom Normalizer
+You can create a custom normalizer for any entity. The following snippet shows a simple CommentNormalizer. Normalizer must implement `Symfony\Component\Serializer\Normalizer\NormalizerInterface` interface.
+
+```php
+<?php
+namespace App\Serializer\Normalizer;
+
+use App\Entity\User;
+use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+
+class UserNormalizer implements NormalizerInterface
+{
+    /**
+     * Normalize a user into a set of arrays/scalars.
+     */
+    public function normalize($object, $format = null, array $context = [])
+    {
+        return [
+            'id'       => $object->getId(),
+            'username' => $object->getUsername(),
+        ];
+    }
+
+    public function supportsNormalization($data, $format = null)
+    {
+        return $data instanceof User;
+
+        // Or if you want to use it only for indexing
+        // return $data instanceof User && Searchable::NORMALIZATION_FORMAT === $format;
+    }
+}
+```
+
+Then we need to tag our normalizer to add it to the default serializer. In your service declaration, add the following.
+
+In YAML:
+```yaml
+services:
+    user_normalizer:
+        class: App\Serializer\Normalizer\UserNormalizer
+        tag: serializer.normalizer
+        public: false
+```
+
+In XML:
+```xml
+<services>
+    <service id="user_normalizer" class="App\Serializer\Normalizer\UserNormalizer" public="false">
+        <tag name="serializer.normalizer" />
+    </service>
+</services>
+```
+
+The beauty is that, by following the above example, the `Author` of the `Post` will be converted with this normalizer.
