@@ -32,3 +32,58 @@ meili_search:
   batchSize: 250
 ```
 The import command also follows this parameter to retrieve data via Doctrine. If you run out of memory while importing your data, use a smaller `batchSize` value.
+
+## Normalizers
+By default all entities are converted to an array with the built-in [Symfony Normalizers](https://symfony.com/doc/current/components/serializer.html#normalizers) (GetSetMethodNormalizer, DateTimeNormalizer, ObjectNormalizer...) which should be enough for simple use cases, but we encourage you to write your own Normalizer to have more control over what you send to MeiliSearch, or to avoid [circular references](https://symfony.com/doc/current/components/serializer.html#handling-circular-references).
+
+Symfony will use the first Normalizer in the array to support your entity or format. You can change the order in your service declaration.
+
+> Note that the normalizer is called with _searchableArray_ format.
+
+You have many choices on how to customize your records:
+* [Use annotations in entity/document](#using-annotations) (similar to how you did it with previous version of the bundle).
+* Write custom method in entity
+* Write custom Normalizer class
+
+### Using annotations
+Probably the easiest way to choose which attribute to index is to use annotation. This feature relies on the built-in ObjectNormalizer and its group feature.
+
+Example:
+> Annotations require `enable_serializer_groups` to be set to `true` in the configuration.
+
+```php
+<?php
+
+namespace App\Entity;
+
+use Symfony\Component\Serializer\Annotation\Groups;
+
+class Post
+{
+    // ... Attributes and other methods ...
+
+    /**
+     * @Groups({"searchable"})
+     */
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    /**
+     * @Groups({"searchable"})
+     */
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    /**
+     * @Groups({"searchable"})
+     */
+    public function getCommentCount(): ?int
+    {
+        return count($this->comments);
+    }
+}
+```
