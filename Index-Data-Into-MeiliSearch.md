@@ -5,11 +5,11 @@ In the following section, we consider the following configuration.
 
 ```yaml
 meili_search:
-  indices:
-    - name: posts
-      class: App\Entity\Post
-    - name: comments
-      class: App\Entity\Comment
+    indices:
+        -   name: posts
+            class: App\Entity\Post
+        -   name: comments
+            class: App\Entity\Comment
 ```
 
 ## Indexing manually
@@ -17,6 +17,7 @@ meili_search:
 ### Via CLI
 
 Once your `indices` config is ready, you can use the built-in console command to batch import all existing data.
+
 ```sh
 # Import all indices
 php bin/console meili:import
@@ -76,11 +77,11 @@ You can unsubscribe from all events by passing an empty array. This can become v
 ```yaml
 # Only insert new data (no update, no deletion)
 meili_search:
-  doctrineSubscribedEvents: ['postPersist']
+    doctrineSubscribedEvents: ['postPersist']
 
 # Unsubscribe from all events
 meili_search:
-  doctrineSubscribedEvents: []
+    doctrineSubscribedEvents: []
 ```
 
 ## Indexing Conditionally
@@ -95,10 +96,10 @@ The property must evaluate to `true` to index the entity and false to bypass ind
 
 ```yaml
 meili_search:
-  indices:
-    - name: posts
-      class: App\Entity\Post
-      index_if: isPublished
+    indices:
+        -   name: posts
+            class: App\Entity\Post
+            index_if: isPublished
 ```
 
 In this case, `isPublished` could be a method or a class property.
@@ -128,10 +129,10 @@ class Post
 
 ```yaml
 meili_search:
-  indices:
-    - name: posts
-      class: App\Entity\Post
-      index_if: config.indexable
+    indices:
+        -   name: posts
+            class: App\Entity\Post
+            index_if: config.indexable
 ```
 
 In this case, the bundle will read this value.
