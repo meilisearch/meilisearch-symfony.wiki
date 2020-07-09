@@ -10,28 +10,28 @@ This is how you define what entity or document you want to index and some other 
 
 ```yaml
 meili_search:
-  indices:
-    - name: posts
-      class: App\Entity\Post
+    indices:
+      - name: posts
+        class: App\Entity\Post
 
-    - name: comments
-      class: App\Entity\Comment
+      - name: comments
+        class: App\Entity\Comment
 ```
 
 ### A more Complete Example
 
 ```yaml
 meili_search:
-  nbResults: 8                  # Retrieve less results on search (default: 20)
-  prefix: %env(SEARCH_PREFIX)%  # Use a prefix for index names based en env var
-  doctrineSubscribedEvents: []  # disable doctrine events (turn off realtime sync)
-  indices:
-    - name: posts
-      class: App\Entity\Post
-      enable_serializer_groups: true
+    nbResults: 8                  # Retrieve less results on search (default: 20)
+    prefix: %env(SEARCH_PREFIX)%  # Use a prefix for index names based en env var
+    doctrineSubscribedEvents: []  # disable doctrine events (turn off realtime sync)
+    indices:
+      - name: posts
+        class: App\Entity\Post
+        enable_serializer_groups: true
 
-    - name: comments
-      class: App\Entity\Comment
+      - name: comments
+        class: App\Entity\Comment
 ```
 
 ## Multi-environment Setup
@@ -49,12 +49,12 @@ Create a config file inside the `dev/` directory and override your default confi
 ```yaml
 # config/packages/meili_search.yaml
 meili_search:
-  prefix: app_prod_
+    prefix: app_prod_
 ```
 ```yaml
 # config/packages/dev/meili_search.yaml
 meili_search:
-  prefix: app_dev_
+    prefix: app_dev_
 ```
 
 ### Environment Variables
@@ -63,8 +63,7 @@ In your config file, set the prefix as an environment variable.
 
 ```yaml
 meili_search:
-  prefix: %env(MEILISEARCH_PREFIX)%
-
+    prefix: %env(MEILISEARCH_PREFIX)%
 ```
 
 Then, define the `MEILISEARCH_PREFIX` variable in your `.env` file or your Apache/Nginx configuration. Symfony makes it easy to concatenate environment variables in the `.env` file.
