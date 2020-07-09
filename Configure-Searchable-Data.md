@@ -1,4 +1,5 @@
-## Indexing data
+## Indexing Data
+
 You have to define the entities/documents that should be indexed to MeiliSearch. You can do this by adding the entities/documents to your configuration file, under the `meili_search.indices` key.
 
 Each entry under the indices key must contain the following attributes:
@@ -6,6 +7,7 @@ Each entry under the indices key must contain the following attributes:
 * `class` is the full class reference of the entity to index
 
 For example, to index all posts:
+
 ```yaml
 meili_search:
   indices:
@@ -13,10 +15,12 @@ meili_search:
       class: App\Entity\Post
 ```
 
-### Using serializer groups
+### Using Serializer Groups
+
 Before sending your data to MeiliSearch, each entity is converted to an array using the Symfony built-in serializer. This option lets you define what attribute you want to index using the annotation `@Groups({"searchable"})`.
 
 Example:
+
 ```yaml
 meili_search:
   indices:
@@ -26,14 +30,18 @@ meili_search:
 ```
 
 ## Batching
-By default, calls to MailiSearch to index or remove data are batched per 500 items. You can easily modify the batch size in your configuration.
+
+By default, calls to MeiliSearch to index or remove data are batched per 500 items. You can easily modify the batch size in your configuration.
+
 ```yaml
 meili_search:
   batchSize: 250
 ```
+
 The import command also follows this parameter to retrieve data via Doctrine. If you run out of memory while importing your data, use a smaller `batchSize` value.
 
 ## Normalizers
+
 By default all entities are converted to an array with the built-in [Symfony Normalizers](https://symfony.com/doc/current/components/serializer.html#normalizers) (GetSetMethodNormalizer, DateTimeNormalizer, ObjectNormalizer...) which should be enough for simple use cases, but we encourage you to write your own Normalizer to have more control over what you send to MeiliSearch, or to avoid [circular references](https://symfony.com/doc/current/components/serializer.html#handling-circular-references).
 
 Symfony will use the first Normalizer in the array to support your entity or format. You can change the order in your service declaration.
@@ -41,14 +49,17 @@ Symfony will use the first Normalizer in the array to support your entity or for
 > Note that the normalizer is called with _searchableArray_ format.
 
 You have many choices on how to customize your records:
+
 * [Use annotations in entity/document](#using-annotations) (similar to how you did it with previous version of the bundle).
 * [Write custom method in entity](#using-normalize)
 * [Write custom Normalizer class](#using-a-custom-normalizer)
 
-### Using annotations
+### Using Annotations
+
 Probably the easiest way to choose which attribute to index is to use annotation. This feature relies on the built-in ObjectNormalizer and its group feature.
 
 Example:
+
 > Annotations require `enable_serializer_groups` to be set to `true` in the configuration.
 
 ```php
@@ -89,6 +100,7 @@ class Post
 ```
 
 ### Using `normalize()`
+
 Another quick and easy way is to implement a dedicated method that will return the entity as an array. This feature relies on the `CustomNormalizer` that ships with the serializer component.
 
 Implement the `Symfony\Component\Serializer\Normalizer\NormalizableInterface` interface and write your normalize method.
@@ -122,7 +134,8 @@ class Post implements NormalizableInterface
 }
 ```
 
-#### Handle multiple formats
+#### Handle Multiple Formats
+
 In case you are already using this method for something else, like encoding entities into JSON for instance, you may want to use a different format for both use cases. You can rely on the format to return different arrays.
 
 ```php
@@ -141,8 +154,9 @@ public function normalize(NormalizerInterface $serializer, $format = null, array
 }
 ```
 
-### Using a custom Normalizer
-You can create a custom normalizer for any entity. The following snippet shows a simple CommentNormalizer. Normalizer must implement `Symfony\Component\Serializer\Normalizer\NormalizerInterface` interface.
+### Using a Custom Normalizer
+
+You can create a custom normalizer for any entity. The following snippet shows a simple `CommentNormalizer`. Normalizer must implement `Symfony\Component\Serializer\Normalizer\NormalizerInterface` interface.
 
 ```php
 <?php
@@ -177,6 +191,7 @@ class UserNormalizer implements NormalizerInterface
 Then we need to tag our normalizer to add it to the default serializer. In your service declaration, add the following.
 
 In YAML:
+
 ```yaml
 services:
     user_normalizer:
@@ -186,6 +201,7 @@ services:
 ```
 
 In XML:
+
 ```xml
 <services>
     <service id="user_normalizer" class="App\Serializer\Normalizer\UserNormalizer" public="false">
