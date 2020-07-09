@@ -2,10 +2,10 @@
 
 - [MeiliSearch Bundle](home)
 - [Installation](installation)
-- [Quick start](quick-start)
+- [Quick Start](quick-start)
 
 ## Indexing
-- [Index configuration](configure-index)
-- [Configure searchable data](configure-searchable-data)
-- [Index data into MeiliSearch](index-data-into-meilisearch)
-- [Configure settings](configure-settings)
+- [Index Configuration](configure-index)
+- [Configure Searchable Data](configure-searchable-data)
+- [Index Data into MeiliSearch](index-data-into-meilisearch)
+- [Configure Settings](configure-settings)
