@@ -10,9 +10,9 @@ For example, to index all posts:
 
 ```yaml
 meili_search:
-  indices:
-    - name: posts
-      class: App\Entity\Post
+    indices:
+      -   name: posts
+          class: App\Entity\Post
 ```
 
 ### Using Serializer Groups
@@ -23,10 +23,10 @@ Example:
 
 ```yaml
 meili_search:
-  indices:
-    - name: posts
-      class: App\Entity\Post
-      enable_serializer_groups: true
+    indices:
+        -   name: posts
+            class: App\Entity\Post
+            enable_serializer_groups: true
 ```
 
 ## Batching
@@ -35,7 +35,7 @@ By default, calls to MeiliSearch to index or remove data are batched per 500 ite
 
 ```yaml
 meili_search:
-  batchSize: 250
+    batchSize: 250
 ```
 
 The import command also follows this parameter to retrieve data via Doctrine. If you run out of memory while importing your data, use a smaller `batchSize` value.
