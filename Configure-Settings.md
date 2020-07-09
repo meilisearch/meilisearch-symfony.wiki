@@ -6,12 +6,12 @@ Indices settings configuration is located in the same file `meili_search.yaml` w
 
 ```yaml
 meili_search:
-  indices:
-    - name: posts
-      class: App\Entity\Post
-      settings:
-        stopWords: ['the', 'a', 'an']
-        attributesForFaceting: ['genres', 'publishedAt']
+    indices:
+        -   name: posts
+            class: App\Entity\Post
+            settings:
+                stopWords: ['the', 'a', 'an']
+                attributesForFaceting: ['genres', 'publishedAt']
 ```
 
 > For all available settings, check [this page](https://docs.meilisearch.com/guides/advanced_guides/settings.html) who describes all the settings available in MeiliSearch and how to configure them.
