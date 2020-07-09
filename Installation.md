@@ -28,7 +28,7 @@ If you use `.env` config file, you can set them there.
 
 ```dotenv
 MEILISEARCH_URL=http://127.0.0.1:7700
-MEILISEARCH_MASTER_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+MEILISEARCH_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 If you don't use environment variables, you can set them in your `parameters.yml`.
@@ -36,5 +36,5 @@ If you don't use environment variables, you can set them in your `parameters.yml
 ```yaml
 parameters:
     env(MEILISEARCH_URL): http://127.0.0.1:7700
-    env(MEILISEARCH_MASTER_KEY): xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    env(MEILISEARCH_API_KEY): xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
