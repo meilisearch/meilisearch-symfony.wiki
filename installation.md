@@ -1,11 +1,15 @@
 ## Require the dependency (with Composer)
-First, install MeiliSearch Bundle Integration via the composer package manager:
+
+First, install MeiliSearch Bundle Integration via the `composer` package manager:
+
 ```bash
-$ composer require meilisearch/meilisearch-bundle
+$ composer require meilisearch/search-bundle
 ```
 
 ## Register the bundle
+
 The bundle is registered automatically. If it does not register, add the following entry to `config/bundles.php`.
+
 ```php
 return [
     Symfony\Bundle\FrameworkBundle\FrameworkBundle::class => ['all' => true],
