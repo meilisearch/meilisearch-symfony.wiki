@@ -38,3 +38,5 @@ parameters:
     env(MEILISEARCH_URL): http://127.0.0.1:7700
     env(MEILISEARCH_API_KEY): xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
+
+> For more information about authentication, see documentation here: https://docs.meilisearch.com/guides/advanced_guides/authentication.html
