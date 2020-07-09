@@ -11,11 +11,11 @@ This is how you define what entity or document you want to index and some other 
 ```yaml
 meili_search:
     indices:
-      - name: posts
-        class: App\Entity\Post
+        - name: posts
+          class: App\Entity\Post
 
-      - name: comments
-        class: App\Entity\Comment
+        - name: comments
+          class: App\Entity\Comment
 ```
 
 ### A more Complete Example
@@ -26,12 +26,12 @@ meili_search:
     prefix: %env(SEARCH_PREFIX)%  # Use a prefix for index names based en env var
     doctrineSubscribedEvents: []  # disable doctrine events (turn off realtime sync)
     indices:
-      - name: posts
-        class: App\Entity\Post
-        enable_serializer_groups: true
+        -   name: posts
+            class: App\Entity\Post
+            enable_serializer_groups: true
 
-      - name: comments
-        class: App\Entity\Comment
+        -   name: comments
+            class: App\Entity\Comment
 ```
 
 ## Multi-environment Setup
