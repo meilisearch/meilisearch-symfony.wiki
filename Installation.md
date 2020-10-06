@@ -6,7 +6,7 @@ First, install MeiliSearch Bundle Integration via the `composer` package manager
 $ composer require meilisearch/search-bundle symfony/http-client nyholm/psr7
 ```
 
-You could use any [PSR-18](https://www.php-fig.org/psr/psr-18/) compatible client to use with this SDK. No additional configurations are required.
+You could use any [PSR-18](https://www.php-fig.org/psr/psr-18/) compatible client to use with this SDK. No additional configurations are required.   
 A list of compatible HTTP clients and client adapters can be found at [php-http.org](http://docs.php-http.org/en/latest/clients.html).
 
 ## Register the bundle
