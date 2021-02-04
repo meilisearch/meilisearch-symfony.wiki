@@ -42,4 +42,4 @@ parameters:
     env(MEILISEARCH_API_KEY): xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
-> For more information about authentication, see documentation here: https://docs.meilisearch.com/guides/advanced_guides/authentication.html
+> More information about [authentication](https://docs.meilisearch.com/reference/features/authentication.html).
