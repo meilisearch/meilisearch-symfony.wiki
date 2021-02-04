@@ -14,7 +14,7 @@ meili_search:
                 attributesForFaceting: ['genres', 'publishedAt']
 ```
 
-> For all available settings, check [this page](https://docs.meilisearch.com/guides/advanced_guides/settings.html) who describes all the settings available in MeiliSearch and how to configure them.
+> For all available settings, check [this page](https://docs.meilisearch.com/reference/features/settings.html) who describes all the settings available in MeiliSearch and how to configure them.
 
 ## Update Settings
 
