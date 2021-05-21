@@ -10,6 +10,8 @@ This is how you define what entity or document you want to index and some other 
 
 ```yaml
 meili_search:
+    url: '%env(MEILISEARCH_URL)%'          # URL of the MeiliSearch server (mandatory)
+    api_key: '%env(MEILISEARCH_API_KEY)%'  # API key to access to the MeiliSearch server (mandatory)
     indices:
         - name: posts
           class: App\Entity\Post
@@ -18,10 +20,16 @@ meili_search:
           class: App\Entity\Comment
 ```
 
-### A more Complete Example
+Then, define the `MEILISEARCH_URL` and `MEILISEARCH_API_KEY` as environment variables.
+
+_More about [MeiliSearch authentication and API keys](https://docs.meilisearch.com/reference/features/authentication.html#authentication)._
+
+### A More Complete Example
 
 ```yaml
 meili_search:
+    url: '%env(MEILISEARCH_URL)%'
+    api_key: '%env(MEILISEARCH_API_KEY)%'
     nbResults: 8                  # Retrieve less results on search (default: 20)
     prefix: %env(SEARCH_PREFIX)%  # Use a prefix for index names based en env var
     doctrineSubscribedEvents: []  # disable doctrine events (turn off realtime sync)
@@ -40,7 +48,7 @@ Usually, you need different configurations per environment, so that you don’t 
 
 ### Prefix
 
-The first thing to do is to set a prefix per environment. You can do this by either creating an extra configuration file for your development environment, or rely on environment variables.
+The first thing to do is to set a prefix per environment. You can do this by either creating an extra configuration file for your development environment or rely on environment variables.
 
 ### Configuration file
 
@@ -49,12 +57,16 @@ Create a config file inside the `dev/` directory and override your default confi
 ```yaml
 # config/packages/meili_search.yaml
 meili_search:
+    ...
     prefix: app_prod_
+    ...
 ```
 ```yaml
 # config/packages/dev/meili_search.yaml
 meili_search:
+    ...
     prefix: app_dev_
+    ...
 ```
 
 ### Environment Variables
@@ -63,7 +75,9 @@ In your config file, set the prefix as an environment variable.
 
 ```yaml
 meili_search:
+    ...
     prefix: %env(MEILISEARCH_PREFIX)%
+    ...
 ```
 
 Then, define the `MEILISEARCH_PREFIX` variable in your `.env` file or your Apache/Nginx configuration. Symfony makes it easy to concatenate environment variables in the `.env` file.
