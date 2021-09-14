@@ -44,7 +44,7 @@ $searchService->index($objectManager, $postsAndComments);
 
 ### Via CLI
 
-You may want to completely clear your indices (before re-indexing for example), you can use the `meili:clear` command.
+You may want to completely clear your indices (before re-indexing for example), you can use the `meili:clear` or `meili:delete` command.
 
 ```sh
 # Clear all indices
@@ -52,6 +52,9 @@ php bin/console meili:clear
 
 # Choose what indices to clear by passing the index name
 php bin/console meili:clear --indices=posts,comments
+
+# Remove the index
+php bin/console meili:delete --indices=posts,comments
 ```
 
 ### Programmatically
