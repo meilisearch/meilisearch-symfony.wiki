@@ -31,6 +31,16 @@ php bin/console meili:import --batch-size 1000
 
 Before re-indexing everything, you may want to clear the index first, see [how to remove data](#removing-manually).
 
+Also, if you want to only create indexes without importing your data to MeiliSearch:
+
+```sh
+# Create all indexes (based on the existing models)
+PHP bin/console create
+
+# Create the post and comments indexes
+php bin/console meili:create --indices=posts,comments
+```
+
 ### Programmatically
 
 To index any entities/documents in your code, you will need to use the `SearchService`. You need to pass it the `ObjectManager` associated with your objects and the objects to index. Objects can be a single entity or document, an array of entities/documents or even an array of different entities/documents as long as they are using the same `ObjectManager`.
