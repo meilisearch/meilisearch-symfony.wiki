@@ -35,7 +35,7 @@ Also, if you want to only create indexes without importing your data to MeiliSea
 
 ```sh
 # Create all indexes (based on the existing models)
-PHP bin/console create
+PHP bin/console meili:create
 
 # Create the post and comments indexes
 php bin/console meili:create --indices=posts,comments
