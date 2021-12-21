@@ -25,8 +25,11 @@ php bin/console meili:import
 # Choose what indices to re-index by passing the index name
 php bin/console meili:import --indices=posts,comments
 
-# Choose a batch size to index your data. In this example your documents will be added 1000 by 1000.
+# Choose a batch size to index your data. In this example, your documents will be added 1000 by 1000.
 php bin/console meili:import --batch-size 1000
+
+# Import setting a timeout
+php bin/console meili:import --response-timeout=<timeout in ms>
 ```
 
 Before re-indexing everything, you may want to clear the index first, see [how to remove data](#removing-manually).
