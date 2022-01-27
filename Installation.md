@@ -1,6 +1,6 @@
 ## Require the dependency (with Composer)
 
-First, install MeiliSearch Bundle Integration via the `composer` package manager:
+First, install Meilisearch Bundle Integration via the `composer` package manager:
 
 ```bash
 $ composer require meilisearch/search-bundle symfony/http-client nyholm/psr7
@@ -21,9 +21,9 @@ return [
 ];
 ```
 
-## MeiliSearch Configuration
+## Meilisearch Configuration
 
-You will also need to provide the MeiliSearch URL and Master key.
+You will also need to provide the Meilisearch URL and Master key.
 
 By default, they are loaded from environment variables `MEILISEARCH_URL` and `MEILISEARCH_MASTER_KEY`.
 
