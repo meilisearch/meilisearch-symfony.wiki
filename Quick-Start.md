@@ -1,4 +1,4 @@
-The `SearchService` is your entry point for any operation with the MeiliSearch engine:
+The `SearchService` is your entry point for any operation with the Meilisearch engine:
 - Index data
 - Search
 - Clear data
