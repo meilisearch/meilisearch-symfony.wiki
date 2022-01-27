@@ -10,8 +10,8 @@ This is how you define what entity or document you want to index and some other 
 
 ```yaml
 meili_search:
-    url: '%env(MEILISEARCH_URL)%'          # URL of the MeiliSearch server (mandatory)
-    api_key: '%env(MEILISEARCH_API_KEY)%'  # API key to access to the MeiliSearch server (mandatory)
+    url: '%env(MEILISEARCH_URL)%'          # URL of the Meilisearch server (mandatory)
+    api_key: '%env(MEILISEARCH_API_KEY)%'  # API key to access to the Meilisearch server (mandatory)
     indices:
         - name: posts
           class: App\Entity\Post
@@ -22,7 +22,7 @@ meili_search:
 
 Then, define the `MEILISEARCH_URL` and `MEILISEARCH_API_KEY` as environment variables.
 
-_More about [MeiliSearch authentication and API keys](https://docs.meilisearch.com/reference/features/authentication.html#authentication)._
+_More about [Meilisearch authentication and API keys](https://docs.meilisearch.com/learn/advanced/security.html)._
 
 ### A More Complete Example
 
