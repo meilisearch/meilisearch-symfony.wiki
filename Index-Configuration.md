@@ -11,7 +11,7 @@ This is how you define what entity or document you want to index and some other 
 ```yaml
 meili_search:
     url: '%env(MEILISEARCH_URL)%'          # URL of the Meilisearch server (mandatory)
-    api_key: '%env(MEILISEARCH_API_KEY)%'  # API key to access to the Meilisearch server (mandatory)
+    api_key: '%env(MEILISEARCH_API_KEY)%'  # API key to access the Meilisearch server (mandatory)
     indices:
         - name: posts
           class: App\Entity\Post
