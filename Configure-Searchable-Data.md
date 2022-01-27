@@ -1,9 +1,9 @@
 ## Indexing Data
 
-You have to define the entities/documents that should be indexed to MeiliSearch. You can do this by adding the entities/documents to your configuration file, under the `meili_search.indices` key.
+You have to define the entities/documents that should be indexed to Meilisearch. You can do this by adding the entities/documents to your configuration file, under the `meili_search.indices` key.
 
 Each entry under the indices key must contain the following attributes:
-* `name` is the canonical name of the index in MeiliSearch
+* `name` is the canonical name of the index in Meilisearch
 * `class` is the full class reference of the entity to index
 
 For example, to index all posts:
@@ -17,7 +17,7 @@ meili_search:
 
 ### Using Serializer Groups
 
-Before sending your data to MeiliSearch, each entity is converted to an array using the Symfony built-in serializer. This option lets you define what attribute you want to index using the annotation `@Groups({"searchable"})`.
+Before sending your data to Meilisearch, each entity is converted to an array using the Symfony built-in serializer. This option lets you define what attribute you want to index using the annotation `@Groups({"searchable"})`.
 
 Example:
 
@@ -31,7 +31,7 @@ meili_search:
 
 ## Batching
 
-By default, calls to MeiliSearch to index or remove data are batched per 500 items. You can easily modify the batch size in your configuration.
+By default, calls to Meilisearch to index or remove data are batched per 500 items. You can easily modify the batch size in your configuration.
 
 ```yaml
 meili_search:
@@ -42,7 +42,7 @@ The import command also follows this parameter to retrieve data via Doctrine. If
 
 ## Normalizers
 
-By default all entities are converted to an array with the built-in [Symfony Normalizers](https://symfony.com/doc/current/components/serializer.html#normalizers) (GetSetMethodNormalizer, DateTimeNormalizer, ObjectNormalizer...) which should be enough for simple use cases, but we encourage you to write your own Normalizer to have more control over what you send to MeiliSearch, or to avoid [circular references](https://symfony.com/doc/current/components/serializer.html#handling-circular-references).
+By default all entities are converted to an array with the built-in [Symfony Normalizers](https://symfony.com/doc/current/components/serializer.html#normalizers) (GetSetMethodNormalizer, DateTimeNormalizer, ObjectNormalizer...) which should be enough for simple use cases, but we encourage you to write your own Normalizer to have more control over what you send to Meilisearch, or to avoid [circular references](https://symfony.com/doc/current/components/serializer.html#handling-circular-references).
 
 Symfony will use the first Normalizer in the array to support your entity or format. You can change the order in your service declaration.
 
