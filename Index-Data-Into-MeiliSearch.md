@@ -1,6 +1,6 @@
 ## Prerequisite
 
-Once you configured what entities/documents you want to index in MeiliSearch, you are ready to send data.
+Once you configured what entities/documents you want to index in Meilisearch, you are ready to send data.
 In the following section, we consider the following configuration.
 
 ```yaml
@@ -34,7 +34,7 @@ php bin/console meili:import --response-timeout=<timeout in ms>
 
 Before re-indexing everything, you may want to clear the index first, see [how to remove data](#removing-manually).
 
-Also, if you want to only create indexes without importing your data to MeiliSearch:
+Also, if you want to only create indexes without importing your data to Meilisearch:
 
 ```sh
 # Create all indexes (based on the existing models)
@@ -87,11 +87,11 @@ $searchService->remove($objectManager, $postsAndComments);
 
 ## Indexing Automatically via Doctrine Events
 
-By default, the bundle listens to the following Doctrine events: `postPersist`, `postUpdate`, `preRemove`. Every time data are inserted, updated or deleted via Doctrine, your MeiliSearch index will stay in sync.
+By default, the bundle listens to the following Doctrine events: `postPersist`, `postUpdate`, `preRemove`. Every time data are inserted, updated or deleted via Doctrine, your Meilisearch index will stay in sync.
 
 You can easily modify which events the bundle subscribes to via the `doctrineSubscribedEvents` config key.
 
-You can unsubscribe from all events by passing an empty array. This can become very handy if you are working with a queue (like RabbitMQ) or if you don't want to call MeiliSearch in your dev environment.
+You can unsubscribe from all events by passing an empty array. This can become very handy if you are working with a queue (like RabbitMQ) or if you don't want to call Meilisearch in your dev environment.
 
 ```yaml
 # Only insert new data (no update, no deletion)
