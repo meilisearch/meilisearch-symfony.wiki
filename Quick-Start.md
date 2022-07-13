@@ -25,3 +25,14 @@ class ExampleController extends AbstractController
     }
 }
 ```
+
+You can also inject it directly on the function you'll need:
+
+```php
+#[Route('/search')]
+public function search(SearchService $searchService): Response 
+{
+    $hits = $searchService->search($this->getDoctrine()->getManager(), MyEntity::class, 'searched term'));
+}
+
+```
