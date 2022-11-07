@@ -11,7 +11,7 @@ meili_search:
             class: App\Entity\Post
             settings:
                 stopWords: ['the', 'a', 'an']
-                attributesForFaceting: ['genres', 'publishedAt']
+                searchableAttributes: ['genres', 'publishedAt']
 ```
 
 > For all available settings, check [this page](https://docs.meilisearch.com/reference/features/settings.html) that describes all the settings available in Meilisearch and how to configure them.
