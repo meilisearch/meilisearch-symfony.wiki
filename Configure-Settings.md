@@ -1,11 +1,11 @@
-This bundle allows you to configure settings for each index the simple way as possible.
+This bundle allows you to configure each index as simply as possible.
 
 ## Configure Settings
 
 Indices settings configuration is located in the same file `meili_search.yaml` when you configure your search indices:
 
 ```yaml
-meili_search:
+meilisearch:
     indices:
         -   name: posts
             class: App\Entity\Post
@@ -14,7 +14,7 @@ meili_search:
                 searchableAttributes: ['genres', 'publishedAt']
 ```
 
-> For all available settings, check [this page](https://docs.meilisearch.com/reference/features/settings.html) that describes all the settings available in Meilisearch and how to configure them.
+> For all available settings, check [this page](https://docs.meilisearch.com/reference/features/settings.html) which describes all the settings available in Meilisearch and how to configure them.
 
 ## Update Settings
 
