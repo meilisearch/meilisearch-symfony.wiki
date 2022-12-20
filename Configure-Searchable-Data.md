@@ -1,6 +1,6 @@
 ## Indexing Data
 
-You have to define the entities/documents that should be indexed to Meilisearch. You can do this by adding the entities/documents to your configuration file, under the `meili_search.indices` key.
+You have to define the entities/documents that should be indexed to Meilisearch. You can add the entities/documents to your configuration file, under the `meilisearch.indices` key.
 
 Each entry under the indices key must contain the following attributes:
 * `name` is the canonical name of the index in Meilisearch
@@ -9,7 +9,7 @@ Each entry under the indices key must contain the following attributes:
 For example, to index all posts:
 
 ```yaml
-meili_search:
+meilisearch:
     indices:
       -   name: posts
           class: App\Entity\Post
@@ -22,7 +22,7 @@ Before sending your data to Meilisearch, each entity is converted to an array us
 Example:
 
 ```yaml
-meili_search:
+meilisearch:
     indices:
         -   name: posts
             class: App\Entity\Post
@@ -34,7 +34,7 @@ meili_search:
 By default, calls to Meilisearch to index or remove data are batched per 500 items. You can easily modify the batch size in your configuration.
 
 ```yaml
-meili_search:
+meilisearch:
     batchSize: 250
 ```
 
@@ -42,7 +42,7 @@ The import command also follows this parameter to retrieve data via Doctrine. If
 
 ## Normalizers
 
-By default all entities are converted to an array with the built-in [Symfony Normalizers](https://symfony.com/doc/current/components/serializer.html#normalizers) (GetSetMethodNormalizer, DateTimeNormalizer, ObjectNormalizer...) which should be enough for simple use cases, but we encourage you to write your own Normalizer to have more control over what you send to Meilisearch, or to avoid [circular references](https://symfony.com/doc/current/components/serializer.html#handling-circular-references).
+By default, all entities are converted to an array with the built-in [Symfony Normalizers](https://symfony.com/doc/current/components/serializer.html#normalizers) (GetSetMethodNormalizer, DateTimeNormalizer, ObjectNormalizer...) which should be enough for simple use cases, but we encourage you to write your own Normalizer to have more control over what you send to Meilisearch, or to avoid [circular references](https://symfony.com/doc/current/components/serializer.html#handling-circular-references).
 
 Symfony will use the first Normalizer in the array to support your entity or format. You can change the order in your service declaration.
 
@@ -56,7 +56,7 @@ You have many choices on how to customize your records:
 
 ### Using Annotations
 
-Probably the easiest way to choose which attribute to index is to use annotation. This feature relies on the built-in ObjectNormalizer and its group feature.
+Probably the easiest way to choose which attribute to the index is to use annotation. This feature relies on the built-in ObjectNormalizer and its group feature.
 
 Example:
 
@@ -101,9 +101,9 @@ class Post
 
 ### Using `normalize()`
 
-Another quick and easy way is to implement a dedicated method that will return the entity as an array. This feature relies on the `CustomNormalizer` that ships with the serializer component.
+Another quick and easy way is to implement a reliable method that will return the entity as an array. This feature relies on the `CustomNormalizer` that ships with the serializer component.
 
-Implement the `Symfony\Component\Serializer\Normalizer\NormalizableInterface` interface and write your normalize method.
+Implement the `Symfony\Component\Serializer\Normalizer\NormalizableInterface` interface and write you normalize method.
 
 Example:
 ```php
@@ -141,7 +141,7 @@ In case you are already using this method for something else, like encoding enti
 ```php
 public function normalize(NormalizerInterface $serializer, $format = null, array $context = []): array
 {
-    if (\MeiliSearch\Bundle\Searchable::NORMALIZATION_FORMAT === $format) {
+    if (\Meilisearch\Bundle\Searchable::NORMALIZATION_FORMAT === $format) {
         return [
             'title' => $this->getTitle(),
             'content' => $this->getContent(),
