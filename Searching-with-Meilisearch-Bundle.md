@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Annotation\Route;
 use App\Entity\Quote;
 
-use MeiliSearch\Bundle\SearchService;
+use Meilisearch\Bundle\SearchService;
 
 class QuoteController extends AbstractController {
     #[Route('/search')]
