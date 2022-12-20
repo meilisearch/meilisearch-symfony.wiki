@@ -4,7 +4,7 @@ Once you configured what entities/documents you want to index in Meilisearch, yo
 In the following section, we consider the following configuration.
 
 ```yaml
-meili_search:
+meilisearch:
     indices:
         -   name: posts
             class: App\Entity\Post
