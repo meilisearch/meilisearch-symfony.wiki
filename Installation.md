@@ -6,10 +6,10 @@ First, install Meilisearch Bundle Integration via the `composer` package manager
 $ composer require meilisearch/search-bundle symfony/http-client nyholm/psr7
 ```
 
-You could use any [PSR-18](https://www.php-fig.org/psr/psr-18/) compatible client to use with this SDK. No additional configurations are required.   
+You could use any [PSR-18](https://www.php-fig.org/psr/psr-18/), compatible client with this SDK. No additional configurations are required.   
 A list of compatible HTTP clients and client adapters can be found at [php-http.org](http://docs.php-http.org/en/latest/clients.html).
 
-## Register the bundle
+## Register, the bundle
 
 The bundle is registered automatically. If it does not register, add the following entry to `config/bundles.php`.
 
@@ -17,7 +17,7 @@ The bundle is registered automatically. If it does not register, add the followi
 return [
     Symfony\Bundle\FrameworkBundle\FrameworkBundle::class => ['all' => true],
     // ... Other bundles ...
-    MeiliSearch\Bundle\MeiliSearchBundle::class => ['all' => true],
+    Meilisearch\Bundle\MeilisearchBundle::class => ['all' => true],
 ];
 ```
 
@@ -25,7 +25,7 @@ return [
 
 You will also need to provide the Meilisearch URL and Master key.
 
-By default, they are loaded from environment variables `MEILISEARCH_URL` and `MEILISEARCH_MASTER_KEY`.
+They are default loaded from environment variables `MEILISEARCH_URL` and `MEILISEARCH_MASTER_KEY`.
 
 If you use `.env` config file, you can set them there.
 
