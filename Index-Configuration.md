@@ -1,6 +1,6 @@
-## Create `meili_search.yaml`
+## Create `meilisearch.yaml`
 
-Configuration typically lives in the `config/packages/meili_search.yaml` file for a Symfony 4 application.
+Configuration typically lives in the `config/packages/meilisearch.yaml` file for a Symfony 4 application.
 
 This is how you define what entity or document you want to index and some other technical details like a prefix or the number of results.
 
@@ -9,7 +9,7 @@ This is how you define what entity or document you want to index and some other 
 ### The Simplest Version
 
 ```yaml
-meili_search:
+meilisearch:
     url: '%env(MEILISEARCH_URL)%'          # URL of the Meilisearch server (mandatory)
     api_key: '%env(MEILISEARCH_API_KEY)%'  # API key to access the Meilisearch server (mandatory)
     indices:
@@ -24,14 +24,14 @@ Then, define the `MEILISEARCH_URL` and `MEILISEARCH_API_KEY` as environment vari
 
 _More about [Meilisearch authentication and API keys](https://docs.meilisearch.com/learn/advanced/security.html)._
 
-### A More Complete Example
+### A complete example
 
 ```yaml
-meili_search:
+meilisearch:
     url: '%env(MEILISEARCH_URL)%'
     api_key: '%env(MEILISEARCH_API_KEY)%'
-    nbResults: 8                  # Retrieve less results on search (default: 20)
-    prefix: %env(SEARCH_PREFIX)%  # Use a prefix for index names based en env var
+    nbResults: 8                  # Retrieve fewer results on search (default: 20)
+    prefix: %env(SEARCH_PREFIX)%  # Use a prefix for index names based on env var
     doctrineSubscribedEvents: []  # disable doctrine events (turn off realtime sync)
     indices:
         -   name: posts
@@ -44,26 +44,26 @@ meili_search:
 
 ## Multi-environment Setup
 
-Usually, you need different configurations per environment, so that you don’t work with production data while developing.
+Usually, you need different configurations per environment so that you don’t work with production data while developing.
 
 ### Prefix
 
-The first thing to do is to set a prefix per environment. You can do this by either creating an extra configuration file for your development environment or rely on environment variables.
+The first thing to do is to set a prefix per environment. You can create an extra configuration file for your development environment or rely on environment variables.
 
 ### Configuration file
 
 Create a config file inside the `dev/` directory and override your default configuration.
 
 ```yaml
-# config/packages/meili_search.yaml
-meili_search:
+# config/packages/meilisearch.yaml
+meilisearch:
     ...
     prefix: app_prod_
     ...
 ```
 ```yaml
-# config/packages/dev/meili_search.yaml
-meili_search:
+# config/packages/dev/meilisearch.yaml
+meilisearch:
     ...
     prefix: app_dev_
     ...
@@ -74,7 +74,7 @@ meili_search:
 In your config file, set the prefix as an environment variable.
 
 ```yaml
-meili_search:
+meilisearch:
     ...
     prefix: %env(MEILISEARCH_PREFIX)%
     ...
