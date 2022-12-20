@@ -13,7 +13,7 @@ Symfony 4 ships with a lighter container, where only core services are registere
 namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use MeiliSearch\Bundle\SearchService;
+use Meilisearch\Bundle\SearchService;
 
 class ExampleController extends AbstractController
 {
@@ -26,7 +26,7 @@ class ExampleController extends AbstractController
 }
 ```
 
-You can also inject it directly on the function you'll need:
+You can also inject it directly into the function you'll need:
 
 ```php
 #[Route('/search')]
