@@ -95,11 +95,11 @@ You can unsubscribe from all events by passing an empty array. This can become v
 
 ```yaml
 # Only insert new data (no update, no deletion)
-meili_search:
+meilisearch:
     doctrineSubscribedEvents: ['postPersist']
 
 # Unsubscribe from all events
-meili_search:
+meilisearch:
     doctrineSubscribedEvents: []
 ```
 
@@ -114,7 +114,7 @@ The property must evaluate to `true` to index the entity and false to bypass ind
 ### Example with a Method or a Property
 
 ```yaml
-meili_search:
+meilisearch:
     indices:
         -   name: posts
             class: App\Entity\Post
@@ -147,7 +147,7 @@ class Post
 ### Example with an Array
 
 ```yaml
-meili_search:
+meilisearch:
     indices:
         -   name: posts
             class: App\Entity\Post
