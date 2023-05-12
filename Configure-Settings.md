@@ -14,7 +14,7 @@ meilisearch:
                 searchableAttributes: ['genres', 'publishedAt']
 ```
 
-> For all available settings, check [this page](https://docs.meilisearch.com/reference/features/settings.html) which describes all the settings available in Meilisearch and how to configure them.
+> For all available settings, check [this page](https://www.meilisearch.com/docs/reference/api/settings) which describes all the settings available in Meilisearch and how to configure them.
 
 ## Update Settings
 
