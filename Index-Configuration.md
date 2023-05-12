@@ -22,7 +22,7 @@ meilisearch:
 
 Then, define the `MEILISEARCH_URL` and `MEILISEARCH_API_KEY` as environment variables.
 
-_More about [Meilisearch authentication and API keys](https://docs.meilisearch.com/learn/advanced/security.html)._
+_More about [Meilisearch authentication and API keys](https://www.meilisearch.com/docs/learn/security/master_api_keys#master-key-and-api-keys)._
 
 ### A complete example
 
