@@ -18,10 +18,19 @@ meilisearch:
 
 ## Update Settings
 
-This bundle offers the `--update-settings` option of the command `meili:import` to update the indices settings:
+This bundle by default updates the settings when creating indexes or importing documents to them.
+But if you need to be explicit, you can provide `--update-settings` option.
 
 ```sh
-php bin/console meili:import --update-settings
+php bin/console meilisearch:import --update-settings
 ```
+
+
+If you want to skip settings update provide `--no-update-settings` option.
+
+```sh
+php bin/console meilisearch:import --no-update-settings
+```
+
 
 
