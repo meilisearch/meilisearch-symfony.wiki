@@ -15,23 +15,24 @@ use App\Entity\Quote;
 
 use Meilisearch\Bundle\SearchService;
 
-class QuoteController extends AbstractController {
+final class QuoteController extends AbstractController
+{
     #[Route('/search')]
-    public function search(SearchService $searchService, Request $request): Response 
+    public function search(EntityManagerInterface $entityManager, SearchService $searchService, Request $request): Response 
     {
         $searchQuery = $request->query->get('q') ?? '';
 
-        $hits = $searchService->search($this->getDoctrine()->getManager(), Quote::class, $searchQuery); 
+        $hits = $searchService->search($entityManager, Quote::class, $searchQuery); 
 
         return $this->render(
             'quote/index.html.twig',
             [
                 'quotes' => $hits,
-                'q' => $searchQuery
+                'q' => $searchQuery,
             ]
         );
     }
 }
 ```
  
-⚠️ remember you **must** have indexed your data before doing searches!
+⚠️ remember you **must** have indexed your data before doing searches (or at least create the indexes) to avoid index not found error!
