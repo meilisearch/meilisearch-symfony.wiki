@@ -17,7 +17,7 @@ meilisearch:
 
 ### Using Serializer Groups
 
-Before sending your data to Meilisearch, each entity is converted to an array using the Symfony built-in serializer. This option lets you define what attribute you want to index using the annotation `@Groups({"searchable"})`.
+Before sending your data to Meilisearch, each entity is converted to an array using the Symfony built-in serializer. This option lets you define what attribute you want to index using the annotation `#[Groups(['searchable'])]`.
 
 Example:
 
@@ -27,6 +27,20 @@ meilisearch:
         -   name: posts
             class: App\Entity\Post
             enable_serializer_groups: true
+```
+
+### Custom Serializer Groups
+
+If you have already applied some groups and want to use them instead of `searchable`, you can additional provide `serializer_groups` option.
+Example:
+
+```yaml
+meilisearch:
+    indices:
+        -   name: posts
+            class: App\Entity\Post
+            enable_serializer_groups: true
+            serializer_groups: ['group_a', 'group_b']
 ```
 
 ## Batching
@@ -73,25 +87,19 @@ class Post
 {
     // ... Attributes and other methods ...
 
-    /**
-     * @Groups({"searchable"})
-     */
+    #[Groups(['searchable'])]
     public function getTitle(): ?string
     {
         return $this->title;
     }
 
-    /**
-     * @Groups({"searchable"})
-     */
+    #[Groups(['searchable'])]
     public function getSlug(): ?string
     {
         return $this->slug;
     }
 
-    /**
-     * @Groups({"searchable"})
-     */
+    #[Groups(['searchable'])]
     public function getCommentCount(): ?int
     {
         return count($this->comments);
