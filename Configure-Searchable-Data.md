@@ -17,7 +17,7 @@ meilisearch:
 
 ### Using Serializer Groups
 
-Before sending your data to Meilisearch, each entity is converted to an array using the Symfony built-in serializer. This option lets you define what attribute you want to index using the annotation `#[Groups(['searchable'])]`.
+Before sending your data to Meilisearch, each entity is converted to an array using the Symfony built-in serializer. This option lets you define what fields you want to index using the php attributes `#[Groups(['searchable'])]`.
 
 Example:
 
@@ -64,24 +64,24 @@ Symfony will use the first Normalizer in the array to support your entity or for
 
 You have many choices on how to customize your records:
 
-* [Use annotations in entity/document](#using-annotations)
+* [Use attributes in entity/document](#using-php-attributes)
 * [Write custom method in entity](#using-normalize)
 * [Write custom Normalizer class](#using-a-custom-normalizer)
 
-### Using Annotations
+### Using PHP Attributes
 
-Probably the easiest way to choose which attribute to the index is to use annotation. This feature relies on the built-in ObjectNormalizer and its group feature.
+Probably the easiest way to choose which fields to the index is to use php attributes. This feature relies on the built-in ObjectNormalizer and its group feature.
 
 Example:
 
-> Annotations require `enable_serializer_groups` to be set to `true` in the configuration.
+> Attributes require `enable_serializer_groups` to be set to `true` in the configuration.
 
 ```php
 <?php
 
 namespace App\Entity;
 
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 class Post
 {
