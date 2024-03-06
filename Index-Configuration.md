@@ -60,13 +60,10 @@ meilisearch:
     ...
     prefix: app_prod_
     ...
-```
-```yaml
-# config/packages/dev/meilisearch.yaml
-meilisearch:
-    ...
-    prefix: app_dev_
-    ...
+
+when@dev:
+    meilisearch:
+        prefix: app_dev_
 ```
 
 ### Environment Variables
