@@ -2,7 +2,7 @@ This bundle allows you to configure each index as simply as possible.
 
 ## Configure Settings
 
-Indices settings configuration is located in the same file `meili_search.yaml` when you configure your search indices:
+Indices settings configuration is located in the same file `config/packages/meilisearch.yaml` when you configure your search indices:
 
 ```yaml
 meilisearch:
