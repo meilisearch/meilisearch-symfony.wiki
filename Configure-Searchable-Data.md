@@ -124,7 +124,7 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 class Post implements NormalizableInterface
 {
-    public function normalize(NormalizerInterface $serializer, $format = null, array $context = []): array
+    public function normalize(NormalizerInterface $serializer, ?string $format = null, array $context = []): array
     {
         return [
             'title' => $this->getTitle(),
@@ -147,7 +147,7 @@ class Post implements NormalizableInterface
 In case you are already using this method for something else, like encoding entities into JSON for instance, you may want to use a different format for both use cases. You can rely on the format to return different arrays.
 
 ```php
-public function normalize(NormalizerInterface $serializer, $format = null, array $context = []): array
+public function normalize(NormalizerInterface $serializer, ?string $format = null, array $context = []): array
 {
     if (\Meilisearch\Bundle\Searchable::NORMALIZATION_FORMAT === $format) {
         return [
@@ -178,7 +178,7 @@ class UserNormalizer implements NormalizerInterface
     /**
      * Normalize a user into a set of arrays/scalars.
      */
-    public function normalize($object, $format = null, array $context = [])
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array
     {
         return [
             'id'       => $object->getId(),
@@ -186,7 +186,7 @@ class UserNormalizer implements NormalizerInterface
         ];
     }
 
-    public function supportsNormalization($data, $format = null)
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $data instanceof User;
 
