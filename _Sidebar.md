@@ -3,7 +3,8 @@
 - [Meilisearch Bundle](home)
 - [Installation](installation)
 - [Quick Start](quick-start)
-- [Searching with this bundle](Searching-with-Meilisearch-Bundle) 
+- [Searching with this bundle](Searching-with-Meilisearch-Bundle)
+- [Configuring Http Client](Http-Client)
 
 ## Indexing
 - [Index Configuration](index-configuration)
