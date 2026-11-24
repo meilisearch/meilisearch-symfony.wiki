@@ -11,3 +11,4 @@
 - [Configure Searchable Data](configure-searchable-data)
 - [Index Data into Meilisearch](index-data-into-meilisearch)
 - [Configure Settings](configure-settings)
+- [Asynchronous indexing with Symfony Messenger](asynchronous-indexing-with-symfony-Messenger)
