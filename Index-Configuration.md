@@ -1,6 +1,6 @@
 ## Create `meilisearch.yaml`
 
-Configuration typically lives in the `config/packages/meilisearch.yaml` file for a Symfony 4 application.
+Configuration typically lives in the `config/packages/meilisearch.yaml` file.
 
 This is how you define what entity or document you want to index and some other technical details like a prefix or the number of results.
 
@@ -11,7 +11,7 @@ This is how you define what entity or document you want to index and some other 
 ```yaml
 meilisearch:
     url: '%env(MEILISEARCH_URL)%'          # URL of the Meilisearch server (mandatory)
-    api_key: '%env(MEILISEARCH_API_KEY)%'  # API key to access the Meilisearch server (mandatory)
+    api_key: '%env(MEILISEARCH_API_KEY)%'  # API key to access the Meilisearch server
     indices:
         - name: posts
           class: App\Entity\Post
@@ -20,7 +20,15 @@ meilisearch:
           class: App\Entity\Comment
 ```
 
-Then, define the `MEILISEARCH_URL` and `MEILISEARCH_API_KEY` as environment variables.
+Then, define the `MEILISEARCH_URL` and `MEILISEARCH_API_KEY` as environment variables. A Meilisearch
+running without a master key needs no `api_key` at all - it has no default and is not required.
+
+> **Those indices are not called `posts` and `comments` in Meilisearch.** With no `prefix` set, the
+> bundle uses the current environment followed by an underscore, so the index above is `dev_posts`
+> in dev and `prod_posts` in prod. Nothing warns you: you will simply not find `posts` when you look
+> in Meilisearch, or when you point another client at it.
+>
+> Set `prefix: ''` to opt out and use the names as written.
 
 _More about [Meilisearch authentication and API keys](https://www.meilisearch.com/docs/learn/security/master_api_keys#master-key-and-api-keys)._
 
