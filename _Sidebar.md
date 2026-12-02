@@ -12,3 +12,4 @@
 - [Index Data into Meilisearch](index-data-into-meilisearch)
 - [Configure Settings](configure-settings)
 - [Asynchronous indexing with Symfony Messenger](asynchronous-indexing-with-symfony-Messenger)
+- [Custom Data Providers](custom-data-providers)

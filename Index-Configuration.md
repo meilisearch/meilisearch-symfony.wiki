@@ -50,6 +50,21 @@ meilisearch:
             class: App\Entity\Comment
 ```
 
+### Every per-index option
+
+| Option | Default | Meaning |
+|---|---|---|
+| `name` | - | required. The index name, before the `prefix` above is applied. |
+| `class` | - | required. The class indexed here. It does not have to be a Doctrine entity. |
+| `type` | `orm` | `orm` or `custom`. See [Custom Data Providers](custom-data-providers). |
+| `data_provider` | `null` | Service id loading the objects. Mandatory when `type: custom`. |
+| `id_normalizer` | the default normalizer | Service turning an identifier into one document key, and back. |
+| `primary_key` | `objectID` | The document field holding that key. This is the field the warning below is about. |
+| `enable_serializer_groups` | `false` | Normalize with the `searchable` serializer group. See [Configure Searchable Data](configure-searchable-data). |
+| `serializer_groups` | `['searchable']` | The groups to use instead, when the above is on. |
+| `index_if` | `null` | Property path deciding whether an object belongs in the index. See [Index Data into Meilisearch](index-data-into-meilisearch). |
+| `settings` | `{}` | Index settings pushed by `meilisearch:update-settings`. See [Configure Settings](configure-settings). |
+
 ## Several Classes in One Index
 
 An index does not have to hold one kind of document. There are two ways to put several PHP classes into one index.

@@ -65,7 +65,7 @@ Dispatching happens after the flush has been committed, so a failing dispatch do
 
 ## Dispatching messages yourself
 
-The handlers are registered even without Doctrine, so objects served by a custom data provider can be (re)indexed asynchronously by dispatching the message yourself:
+The handlers are registered even without Doctrine, so objects served by a [custom data provider](custom-data-providers) can be (re)indexed asynchronously by dispatching the message yourself:
 
 ```php
 use Meilisearch\Bundle\Messenger\IndexSearchablesMessage;
