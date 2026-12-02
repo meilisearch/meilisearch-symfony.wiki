@@ -18,8 +18,18 @@ meilisearch:
 
 ## Update Settings
 
-This bundle by default updates the settings when creating indexes or importing documents to them.
-But if you need to be explicit, you can provide `--update-settings` option.
+To push settings and nothing else, without touching the documents:
+
+```sh
+php bin/console meilisearch:update-settings
+```
+
+> **This command has no `meili:` alias.** Every other command in the bundle declares one -
+> `meili:import`, `meili:create`, `meili:clear`, `meili:delete`, `meili:stats`, `meili:compact` -
+> and this one does not, so `meili:update-settings` is "command not found".
+
+Settings are also pushed as part of creating indexes or importing documents.
+If you need to be explicit, you can provide the `--update-settings` option.
 
 ```sh
 php bin/console meilisearch:import --update-settings

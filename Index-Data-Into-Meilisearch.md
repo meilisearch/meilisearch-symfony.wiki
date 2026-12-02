@@ -32,6 +32,19 @@ php bin/console meili:import --batch-size 1000
 php bin/console meili:import --response-timeout=<timeout in ms>
 ```
 
+Reindex without downtime - documents go to temporary indices which are then swapped in, so searches
+keep hitting the old data until the new set is complete:
+
+```sh
+php bin/console meili:import --swap-indices
+```
+
+Resume a long import that stopped part way, skipping the first N batches:
+
+```sh
+php bin/console meili:import --skip-batches=12
+```
+
 Before re-indexing everything, you may want to clear the index first, see [how to remove data](#removing-manually).
 
 Also, if you want to only create indexes without importing your data to Meilisearch:
@@ -162,3 +175,17 @@ class Post
     public $config = ['indexable' => false];
 }
 ```
+## Inspecting and Compacting
+
+```sh
+php bin/console meili:stats
+```
+
+Reports what the engine holds per index - document count, whether it is currently indexing, and the
+field distribution - which is the quickest way to tell a configuration problem from an empty index.
+
+```sh
+php bin/console meili:compact
+```
+
+Asks Meilisearch to compact its database.
