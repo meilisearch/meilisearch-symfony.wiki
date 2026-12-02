@@ -52,7 +52,7 @@ meilisearch:
     batchSize: 250
 ```
 
-The import command also follows this parameter to retrieve data via Doctrine. If you run out of memory while importing your data, use a smaller `batchSize` value.
+The import command also follows this parameter to retrieve data via Doctrine, and so do the handlers behind [asynchronous indexing](asynchronous-indexing-with-symfony-Messenger). If you run out of memory while importing your data, use a smaller `batchSize` value.
 
 ## Normalizers
 

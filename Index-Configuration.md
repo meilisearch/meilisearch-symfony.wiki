@@ -38,9 +38,12 @@ _More about [Meilisearch authentication and API keys](https://www.meilisearch.co
 meilisearch:
     url: '%env(MEILISEARCH_URL)%'
     api_key: '%env(MEILISEARCH_API_KEY)%'
-    nbResults: 8                  # Retrieve fewer results on search (default: 20)
+    nbResults: 8                    # Default search limit (default: 20)
+    batchSize: 250                  # Items per write to Meilisearch (default: 500)
     prefix: '%env(SEARCH_PREFIX)%'  # Use a prefix for index names based on env var
-    doctrineSubscribedEvents: []  # disable doctrine events (turn off realtime sync)
+    doctrineSubscribedEvents: []    # disable doctrine events (turn off realtime sync)
+    serializer: serializer          # Service normalizing your objects (default: serializer)
+    http_client: psr18.http_client  # See Configuring Http Client
     indices:
         -   name: posts
             class: App\Entity\Post
@@ -49,6 +52,9 @@ meilisearch:
         -   name: comments
             class: App\Entity\Comment
 ```
+
+> `nbResults` is the **default** search limit, not a cap. It is applied as Meilisearch's `limit`
+> parameter, and a `limit` you pass to `search()`, `rawSearch()` or a `SearchQuery` wins over it.
 
 ### Every per-index option
 
