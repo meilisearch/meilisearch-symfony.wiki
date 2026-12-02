@@ -28,9 +28,9 @@ You can also inject it directly into the function you'll need:
 
 ```php
 #[Route('/search')]
-public function search(SearchManagerInterface $searchManager): Response 
+public function search(SearchManagerInterface $searchManager): Response
 {
-    $hits = $searchManager->search(MyEntity::class, 'searched term'));
+    $hits = $searchManager->search(MyEntity::class, 'searched term');
 }
 
 ```

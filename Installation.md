@@ -23,11 +23,13 @@ return [
 
 ## Meilisearch Configuration
 
-You will also need to provide the Meilisearch URL and Master key.
+You will also need to tell the bundle where Meilisearch is, and which API key to use. Both are
+configuration keys: `url`, which defaults to `http://localhost:7700`, and `api_key`, which has no
+default and is not required - a Meilisearch running without a master key needs none.
 
-They are default loaded from environment variables `MEILISEARCH_URL` and `MEILISEARCH_MASTER_KEY`.
-
-If you use `.env` config file, you can set them there.
+The examples throughout this documentation read them from the `MEILISEARCH_URL` and
+`MEILISEARCH_API_KEY` environment variables, which you set in your `.env` file. Nothing in the
+bundle requires those names; they are whatever your `meilisearch.yaml` refers to.
 
 ```dotenv
 MEILISEARCH_URL=http://127.0.0.1:7700

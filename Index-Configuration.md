@@ -39,7 +39,7 @@ meilisearch:
     url: '%env(MEILISEARCH_URL)%'
     api_key: '%env(MEILISEARCH_API_KEY)%'
     nbResults: 8                  # Retrieve fewer results on search (default: 20)
-    prefix: %env(SEARCH_PREFIX)%  # Use a prefix for index names based on env var
+    prefix: '%env(SEARCH_PREFIX)%'  # Use a prefix for index names based on env var
     doctrineSubscribedEvents: []  # disable doctrine events (turn off realtime sync)
     indices:
         -   name: posts
@@ -132,9 +132,9 @@ Create a config file inside the `dev/` directory and override your default confi
 ```yaml
 # config/packages/meilisearch.yaml
 meilisearch:
-    ...
+    # ...
     prefix: app_prod_
-    ...
+    # ...
 
 when@dev:
     meilisearch:
@@ -147,9 +147,9 @@ In your config file, set the prefix as an environment variable.
 
 ```yaml
 meilisearch:
-    ...
-    prefix: %env(MEILISEARCH_PREFIX)%
-    ...
+    # ...
+    prefix: '%env(MEILISEARCH_PREFIX)%'
+    # ...
 ```
 
 Then, define the `MEILISEARCH_PREFIX` variable in your `.env` file or your Apache/Nginx configuration. Symfony makes it easy to concatenate environment variables in the `.env` file.
