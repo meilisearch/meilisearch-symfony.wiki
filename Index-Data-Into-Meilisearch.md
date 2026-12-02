@@ -38,7 +38,7 @@ Also, if you want to only create indexes without importing your data to Meilisea
 
 ```sh
 # Create all indexes (based on the existing models)
-PHP bin/console meili:create
+php bin/console meili:create
 
 # Create the post and comments indexes
 php bin/console meili:create --indices=posts,comments
@@ -46,14 +46,14 @@ php bin/console meili:create --indices=posts,comments
 
 ### Programmatically
 
-To index any entities/documents in your code, you will need to use the `SearchService`. You need to pass it the `ObjectManager` associated with your objects and the objects to index. Objects can be a single entity or document, an array of entities/documents or even an array of different entities/documents as long as they are using the same `ObjectManager`.
+To index any entities/documents in your code, inject `SearchManagerInterface`. It takes the objects alone - a single entity or document, an array of them, or an array of different ones. No `ObjectManager` is passed: the index is resolved from each object's class.
 
 ```php
-$searchService->index($objectManager, $post);
+$searchManager->index($post);
 
-$searchService->index($objectManager, $posts);
+$searchManager->index($posts);
 
-$searchService->index($objectManager, $postsAndComments);
+$searchManager->index($postsAndComments);
 ```
 
 ## Removing Manually
@@ -75,14 +75,14 @@ php bin/console meili:delete --indices=posts,comments
 
 ### Programmatically
 
-The same way you [index data](#indexing-manually), you can use the `remove` method to delete entries from the M eiliSearch index.
+The same way you [index data](#indexing-manually), you can use the `remove` method to delete entries from the Meilisearch index.
 
 ```php
-$searchService->remove($objectManager, $post);
+$searchManager->remove($post);
 
-$searchService->remove($objectManager, $posts);
+$searchManager->remove($posts);
 
-$searchService->remove($objectManager, $postsAndComments);
+$searchManager->remove($postsAndComments);
 ```
 
 ## Indexing Automatically via Doctrine Events

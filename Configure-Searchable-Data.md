@@ -149,7 +149,7 @@ In case you are already using this method for something else, like encoding enti
 ```php
 public function normalize(NormalizerInterface $serializer, ?string $format = null, array $context = []): array
 {
-    if (\Meilisearch\Bundle\Searchable::NORMALIZATION_FORMAT === $format) {
+    if (\Meilisearch\Bundle\SearchableObject::NORMALIZATION_FORMAT === $format) {
         return [
             'title' => $this->getTitle(),
             'content' => $this->getContent(),
@@ -191,7 +191,7 @@ class UserNormalizer implements NormalizerInterface
         return $data instanceof User;
 
         // Or if you want to use it only for indexing
-        // return $data instanceof User && Searchable::NORMALIZATION_FORMAT === $format;
+        // return $data instanceof User && SearchableObject::NORMALIZATION_FORMAT === $format;
     }
 }
 ```
@@ -204,7 +204,7 @@ In YAML:
 services:
     user_normalizer:
         class: App\Serializer\Normalizer\UserNormalizer
-        tag: serializer.normalizer
+        tags: ['serializer.normalizer']
         public: false
 ```
 
