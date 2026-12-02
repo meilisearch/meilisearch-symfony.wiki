@@ -44,3 +44,23 @@ php bin/console meilisearch:import --no-update-settings
 
 
 
+
+## Reacting to a settings update
+
+Each setting pushed to an index dispatches a `Meilisearch\Bundle\Event\SettingsUpdatedEvent`, carrying the class, the index name and the name of the setting:
+
+```php
+use Meilisearch\Bundle\Event\SettingsUpdatedEvent;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+
+#[AsEventListener]
+final class SettingsUpdateListener
+{
+    public function __invoke(SettingsUpdatedEvent $event): void
+    {
+        // $event->getClass(), $event->getIndex(), $event->getSetting()
+    }
+}
+```
+
+One event per setting, not one per index: pushing `stopWords` and `filterableAttributes` to the same index dispatches two. The bundle's own console output is written by a listener on this event.

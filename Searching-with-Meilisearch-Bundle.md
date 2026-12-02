@@ -56,4 +56,42 @@ $results->getRaw();                 // the untouched engine response
 
 `getHits()` is the list of entities; the rest is what you need for pagination and facets.
  
+## Several queries in one request
+
+`multiSearch()` sends every query in a single request and returns one `SearchResults` per query, in the order asked for. A query names the class it searches, not an index:
+
+```php
+use Meilisearch\Bundle\Contracts\SearchQuery;
+
+[$quotes, $authors] = $searchManager->multiSearch([
+    new SearchQuery(Quote::class, $term),
+    new SearchQuery(Author::class, $term, ['limit' => 5]),
+]);
+```
+
+`SearchQuery` takes the class, the query string (default `''`) and search parameters (default `[]`). An empty list of queries returns an empty list without calling Meilisearch.
+
+## The rest of the search manager
+
+```php
+$searchManager->isSearchable(Quote::class);   // is this class (or its parent) configured?
+$searchManager->searchableAs(Quote::class);   // the index name WITH the prefix, e.g. "dev_quotes"
+$searchManager->count(Quote::class, $term);   // hits, without hydrating anything
+$searchManager->rawSearch(Quote::class, $term); // the engine response, unhydrated
+$searchManager->getConfiguration();           // the resolved bundle configuration
+```
+
+`isSearchable()` answers for a class or an object, and is the check to make before calling anything that would otherwise throw `NotSearchableException`.
+
+Deleting works at two levels, and they take different arguments:
+
+```php
+$searchManager->clear(Quote::class);                 // empty the index, keep it
+$searchManager->delete(Quote::class);                // drop the index the class maps to
+$searchManager->deleteByIndexName('dev_quotes');     // drop an index by its own name
+```
+
+`deleteByIndexName()` is the only one that takes an index name rather than a class, and it applies **no prefix** - pass the name as Meilisearch knows it. `searchableAs()` is how you get that name for a configured class.
+
+
 ⚠️ remember you **must** have indexed your data before doing searches (or at least create the indexes) to avoid index not found error!
