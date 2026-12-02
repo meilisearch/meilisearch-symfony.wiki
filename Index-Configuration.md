@@ -42,6 +42,58 @@ meilisearch:
             class: App\Entity\Comment
 ```
 
+## Several Classes in One Index
+
+An index does not have to hold one kind of document. There are two ways to put several PHP classes into one index.
+
+### Different classes under the same index name
+
+Repeat `name` with a different `class`. Both classes are indexed into `tags`:
+
+```yaml
+meilisearch:
+    indices:
+        -   name: tags
+            class: App\Entity\Tag
+            index_if: isPublic
+
+        -   name: tags
+            class: App\Entity\Link
+            index_if: isSponsored
+```
+
+> The primary key has to be unique **across** the classes that share the index. Two documents with the same `id` are one document to Meilisearch, so whichever is written second replaces the first.
+
+### A subclass shares its parent's index
+
+A class that extends a configured class is indexed into that class's index, with nothing extra to declare:
+
+```php
+class ContentItem {}
+class Article extends ContentItem {}
+class Podcast extends ContentItem {}
+```
+
+```yaml
+meilisearch:
+    indices:
+        -   name: content
+            class: App\Entity\ContentItem
+```
+
+With only `ContentItem` configured, `Article` and `Podcast` are indexed into `content`, and both are accepted wherever a class is expected - `search()`, `count()`, `clear()`, `delete()` and `searchableAs()`.
+
+Listing a subclass in its own right still gives it its own index, so a configuration that names every class explicitly behaves as it always did.
+
+> **Those operations act on the whole index, not on the subclass.** With `Article` and `Podcast` sharing `content`:
+>
+> - `count(Article::class)` and `rawSearch()` count the podcasts as well;
+> - `search()` drops the siblings in PHP after the engine has already counted them, so `estimatedTotalHits` includes them and a page can hold fewer results than `limit`;
+> - `clear(Article::class)` empties the index, podcasts included;
+> - `delete(Article::class)` drops the shared index.
+>
+> So `clear()` and `delete()` on a class that shares its index remove documents belonging to its siblings.
+
 ## Multi-environment Setup
 
 Usually, you need different configurations per environment so that you don’t work with production data while developing.
