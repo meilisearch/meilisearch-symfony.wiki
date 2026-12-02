@@ -67,7 +67,7 @@ meilisearch:
 
 ## Several Classes in One Index
 
-An index does not have to hold one kind of document. There are two ways to put several PHP classes into one index.
+An index does not have to hold one kind of document. There are three ways to put several PHP classes into one index: the two below, and an [Aggregator](aggregators).
 
 ### Different classes under the same index name
 
