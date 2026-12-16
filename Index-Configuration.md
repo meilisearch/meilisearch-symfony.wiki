@@ -139,6 +139,12 @@ meilisearch:
 
 > The primary key has to be unique **across** the classes that share the index. Two documents with the same `id` are one document to Meilisearch, so whichever is written second replaces the first.
 
+**Their settings are unioned, not last-one-wins.** Every configuration declaring the index contributes
+its `settings`, so `filterableAttributes` declared on the `Tag` entry and on the `Link` entry are both
+applied to `tags`. A setting one configuration declares does not have to be repeated in the other, and a
+configuration that declares none does not blank the index.
+
+
 ### A subclass shares its parent's index
 
 A class that extends a configured class is indexed into that class's index, with nothing extra to declare:
