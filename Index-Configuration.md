@@ -169,6 +169,40 @@ Listing a subclass in its own right still gives it its own index, so a configura
 >
 > So `clear()` and `delete()` on a class that shares its index remove documents belonging to its siblings.
 
+### Scoping those operations to the class
+
+`class_scoping` makes the bundle store each document's class hierarchy in a filterable attribute, so an
+operation on a class reaches only its own documents in a shared index. It is **off by default** - the
+behaviour above is what you get until you turn it on:
+
+```yaml
+meilisearch:
+    class_scoping:
+        enabled: true            # default for every index configuration below
+        attribute: _meilisearch_class   # the attribute holding the hierarchy
+
+    indices:
+        -   name: content
+            class: App\Entity\ContentItem
+            class_scoping: true  # or false, to opt this one configuration out
+```
+
+The `#[Index]` attribute takes the same switch as `classScoping: true`.
+
+With it on, `count()`, `search()`, `clear()` and `removeBy()` filter on that attribute, so
+`clear(Article::class)` leaves the podcasts alone and `estimatedTotalHits` stops counting siblings.
+
+Two things to know before turning it on:
+
+- It is resolved **per index configuration, not per index name**. Two configurations sharing an index name
+  may disagree: one that opts out writes its documents without the attribute and searches the shared index
+  unfiltered. An unscoped configuration does not remove a scoped sibling's documents, so the mixed state is
+  safe, but it is not symmetric - the unscoped half still sees everything.
+- Documents written before you enabled it carry no attribute, so reindex them, or a scoped search will not
+  find them.
+
+`delete()` drops the index itself and is therefore never scoped, whatever this setting says.
+
 ## Multi-environment Setup
 
 Usually, you need different configurations per environment so that you don’t work with production data while developing.
