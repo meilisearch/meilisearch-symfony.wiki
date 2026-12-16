@@ -16,6 +16,25 @@ meilisearch:
 
 > For all available settings, check [this page](https://www.meilisearch.com/docs/reference/api/settings) which describes all the settings available in Meilisearch and how to configure them.
 
+## The settings keys are typed
+
+The `settings` node is not a free-form array. Each key the bundle knows is declared with its own type, so
+a misspelled key or a wrong type is a configuration error at container build - you hear about it when the
+cache warms, not as a rejected request against the engine at import time.
+
+What that means day to day:
+
+- `stopWords`, `dictionary`, `displayedAttributes`, `searchableAttributes` and the other scalar lists take
+  lists of strings; `distinctAttribute` takes one string; `faceting.maxValuesPerFacet` takes a
+  non-negative integer; `facetSearch` takes a boolean.
+- A scalar list entry may name a service instead of a literal, so a list can be built in PHP rather than
+  written out in YAML.
+- `embedders` is the exception and is passed through exactly as you write it, because its shape is
+  open-ended and versioned by the engine rather than by this bundle.
+
+A key Meilisearch supports but this bundle has not declared is rejected rather than forwarded, so an
+engine setting newer than your installed bundle version needs a bundle upgrade.
+
 ## Update Settings
 
 To push settings and nothing else, without touching the documents:
