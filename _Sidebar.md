@@ -15,5 +15,8 @@
 - [Custom Data Providers](custom-data-providers)
 - [Aggregators](aggregators)
 
+## Console commands
+- [Console commands](console-commands)
+
 ## Contributing
 - [Development](development)
