@@ -57,6 +57,11 @@ php bin/console meili:create
 php bin/console meili:create --indices=posts,comments
 ```
 
+Each index is created with the `primary_key` its configuration declares (`objectID` unless you set one),
+so the engine is told the key rather than inferring one from the first document it receives. That matters
+on an empty index: an inferred key is the engine's guess at your documents' shape, and changing it later
+means deleting the index.
+
 ### Programmatically
 
 To index any entities/documents in your code, inject `SearchManagerInterface`. It takes the objects alone - a single entity or document, an array of them, or an array of different ones. No `ObjectManager` is passed: the index is resolved from each object's class.
