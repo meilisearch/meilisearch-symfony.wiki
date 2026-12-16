@@ -73,6 +73,11 @@ use Meilisearch\Bundle\Contracts\SearchQuery;
 
 ## The rest of the search manager
 
+Everything below is on `Meilisearch\Bundle\SearchManagerInterface`. The bundle also ships an older
+`Meilisearch\Bundle\SearchService` contract, and it does **not** declare these methods - if you type-hint
+that one, `removeBy()`, `facetSearch()` and `count()` are not there and the delete methods have different
+return types. Type-hint `SearchManagerInterface`.
+
 ```php
 $searchManager->isSearchable(Quote::class);   // is this class (or its parent) configured?
 $searchManager->searchableAs(Quote::class);   // the index name WITH the prefix, e.g. "dev_quotes"
@@ -89,9 +94,36 @@ Deleting works at two levels, and they take different arguments:
 $searchManager->clear(Quote::class);                 // empty the index, keep it
 $searchManager->delete(Quote::class);                // drop the index the class maps to
 $searchManager->deleteByIndexName('dev_quotes');     // drop an index by its own name
+$searchManager->removeBy(Quote::class, 'year < 2000');  // delete the documents a filter matches
 ```
 
 `deleteByIndexName()` is the only one that takes an index name rather than a class, and it applies **no prefix** - pass the name as Meilisearch knows it. `searchableAs()` is how you get that name for a configured class.
 
 
 ⚠️ remember you **must** have indexed your data before doing searches (or at least create the indexes) to avoid index not found error!
+
+`removeBy()` deletes documents without touching the index itself, and the filter is Meilisearch's own
+filter expression - `string|array`, the same shape the engine takes, so an array is a list of expressions.
+Every one of these returns a `Meilisearch\Contracts\Task`: the work is queued engine-side, so read the
+task if you need to know it finished.
+
+## Searching the values of a facet
+
+`facetSearch()` searches the *values* of one facet rather than the documents, which is what populates a
+"filter by genre" box as the user types in it:
+
+```php
+use Meilisearch\Contracts\FacetSearchQuery;
+
+$result = $searchManager->facetSearch(Quote::class, (new FacetSearchQuery())
+    ->setFacetName('author')
+    ->setFacetQuery('pra')
+);
+```
+
+The query is built by the PHP client, not by this bundle: `FacetSearchQuery` comes from
+`Meilisearch\Contracts` and is fluent, and the result is a `Meilisearch\Search\FacetSearchResult`.
+`setFacetName()` is the one setter you always need - the rest (`setFacetQuery()`, `setQuery()`,
+`setFilter()`, `setMatchingStrategy()`, `setAttributesToSearchOn()`) narrow it further.
+
+The facet has to be filterable in the index settings, or Meilisearch rejects the request.
