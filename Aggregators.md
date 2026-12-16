@@ -60,18 +60,26 @@ An `index_if` on the index is evaluated against the aggregator, not the entity, 
 
 ## Reading the index back
 
-`count()` and `rawSearch()` take the aggregator class and work as usual:
+`count()`, `rawSearch()` and `search()` all take the aggregator class:
 
 ```php
 $searchManager->count(ContentAggregator::class, 'symfony');
 $searchManager->rawSearch(ContentAggregator::class, 'symfony');
+$searchManager->search(ContentAggregator::class, 'symfony');
 ```
 
-`search()` does not. It hydrates its hits through the data provider registered for the searched class, and an aggregator index registers one per *aggregated* class rather than one for the aggregator itself, so the call ends in:
+`search()` gives you back **the aggregated entities, not the aggregator**. A `ContentAggregator` wrapping
+`Post` and `Tag` yields `Post` and `Tag` objects, mixed in the order the engine returned them: each hit is
+loaded through the data provider of the class it stands for, because an aggregator index registers a
+provider per aggregated class and none for the wrapper itself.
 
-```
-Meilisearch\Bundle\Exception\DataProviderNotFoundException:
-Data provider for index "content" and class "App\Search\ContentAggregator" was not found.
-```
+The `Aggregator` class is a write-side normalization wrapper. Nothing reconstructs one on read, so there is
+no mode in which `search()` hands you the aggregator.
 
-So use `rawSearch()` and load what you need from the documents, or search the entity classes in their own indices. If you want objects back from one query, repeating `name:` is the approach that gives you them.
+Two things to know:
+
+- An aggregator writes the bare entity identifier as the `objectID`, so it does not namespace documents by
+  class: a `Post` and a `Tag` with the same id are **one** document to Meilisearch, and the order of
+  `getEntities()` decides which class claims a hit.
+- An index that declares its own `data_provider` has it registered for the wrapper class, and that
+  configuration keeps the single lookup.
