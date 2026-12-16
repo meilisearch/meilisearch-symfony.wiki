@@ -71,6 +71,52 @@ meilisearch:
 | `index_if` | `null` | Property path deciding whether an object belongs in the index. See [Index Data into Meilisearch](index-data-into-meilisearch). |
 | `settings` | `{}` | Index settings pushed by `meilisearch:update-settings`. See [Configure Settings](configure-settings). |
 
+## Declare an index with the `#[Index]` attribute
+
+An index can be declared on the class itself instead of in `meilisearch.yaml`:
+
+```php
+use Meilisearch\Bundle\Attribute\Index;
+
+#[Index]
+final class Post
+{
+}
+```
+
+The attribute takes six optional arguments, each matching the per-index option of the same name:
+
+| Argument | Type | Effect |
+|---|---|---|
+| `name` | `string` | The index name. See below for what an unnamed declaration joins. |
+| `primaryKey` | `string` | The primary key of the index. |
+| `serializerGroups` | `list<string>` | The groups the documents are serialized with. |
+| `settings` | `array` | The index settings, in the shape `meilisearch.indices.settings` accepts. |
+| `indexIf` | `string` | A property accessor path deciding whether an entry is indexed. |
+| `classScoping` | `bool` | Whether documents carry a class discriminator. |
+
+Classes are discovered from the directories listed under `meilisearch.attribute_paths`.
+
+### What an unnamed declaration joins
+
+`#[Index]` without a `name` joins the configured entry that already matches the class, and falls back to the short class name, lowercased, only when no entry matches. So a class configured in `meilisearch.yaml` as `ledgers` stays in `ledgers`; a class with no entry at all lands in an index named after it.
+
+### The attribute and the configuration file together
+
+Where both declare the same class, the attribute's values win, the way a later configuration fragment overrides an earlier one. `settings` is replaced whole rather than merged per key, which is the rule the settings node already carries, so an attribute that sets `settings` supplies all of them.
+
+### Several indices on one class
+
+The attribute is repeatable, so one class can be declared into several indices:
+
+```php
+#[Index(name: 'books')]
+#[Index(name: 'catalog', settings: ['filterableAttributes' => ['type']])]
+final class Book
+{
+}
+```
+
 ## Several Classes in One Index
 
 An index does not have to hold one kind of document. There are three ways to put several PHP classes into one index: the two below, and an [Aggregator](aggregators).
