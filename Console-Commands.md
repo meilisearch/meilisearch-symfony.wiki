@@ -58,7 +58,12 @@ php bin/console meilisearch:key:delete <uid-or-key>
 These talk to the engine with whatever API key the bundle is configured with, so it has to be one allowed
 to manage keys - the master key, in practice.
 
-## Every command has a `meili:` alias
+## The `meilisearch:` prefix is the one to use
 
-`meili:health`, `meili:reset-settings`, `meili:dump:create`, `meili:snapshot:create`, `meili:key:list` and
-the rest all work. The one exception is `meilisearch:update-settings`, which declares no alias.
+A `meili:` alias also resolves for most of these commands. That prefix is what they were called before
+[#280](https://github.com/meilisearch/meilisearch-symfony/issues/280) renamed them in 2023, and an alias
+is there to keep a renamed command's old name working - not as a second way to spell the current one.
+
+`meilisearch:update-settings` is the shape to copy rather than the exception: it was added after the
+rename, so it had no earlier name to stay compatible with and declares no alias. Write `meilisearch:`,
+and give a new command no alias.

@@ -20,29 +20,29 @@ Once your `indices` config is ready, you can use the built-in console command to
 
 ```sh
 # Import all indices
-php bin/console meili:import
+php bin/console meilisearch:import
 
 # Choose what indices to re-index by passing the index name
-php bin/console meili:import --indices=posts,comments
+php bin/console meilisearch:import --indices=posts,comments
 
 # Choose a batch size to index your data. In this example, your documents will be added 1000 by 1000.
-php bin/console meili:import --batch-size 1000
+php bin/console meilisearch:import --batch-size 1000
 
 # Import setting a timeout
-php bin/console meili:import --response-timeout=<timeout in ms>
+php bin/console meilisearch:import --response-timeout=<timeout in ms>
 ```
 
 Reindex without downtime - documents go to temporary indices which are then swapped in, so searches
 keep hitting the old data until the new set is complete:
 
 ```sh
-php bin/console meili:import --swap-indices
+php bin/console meilisearch:import --swap-indices
 ```
 
 Resume a long import that stopped part way, skipping the first N batches:
 
 ```sh
-php bin/console meili:import --skip-batches=12
+php bin/console meilisearch:import --skip-batches=12
 ```
 
 Before re-indexing everything, you may want to clear the index first, see [how to remove data](#removing-manually).
@@ -51,10 +51,10 @@ Also, if you want to only create indexes without importing your data to Meilisea
 
 ```sh
 # Create all indexes (based on the existing models)
-php bin/console meili:create
+php bin/console meilisearch:create
 
 # Create the post and comments indexes
-php bin/console meili:create --indices=posts,comments
+php bin/console meilisearch:create --indices=posts,comments
 ```
 
 Each index is created with the `primary_key` its configuration declares (`objectID` unless you set one),
@@ -78,17 +78,17 @@ $searchManager->index($postsAndComments);
 
 ### Via CLI
 
-You may want to completely clear your indices (before re-indexing for example), you can use the `meili:clear` or `meili:delete` command.
+You may want to completely clear your indices (before re-indexing for example), you can use the `meilisearch:clear` or `meilisearch:delete` command.
 
 ```sh
 # Clear all indices
-php bin/console meili:clear
+php bin/console meilisearch:clear
 
 # Choose what indices to clear by passing the index name
-php bin/console meili:clear --indices=posts,comments
+php bin/console meilisearch:clear --indices=posts,comments
 
 # Remove the index
-php bin/console meili:delete --indices=posts,comments
+php bin/console meilisearch:delete --indices=posts,comments
 ```
 
 ### Programmatically
@@ -183,14 +183,14 @@ class Post
 ## Inspecting and Compacting
 
 ```sh
-php bin/console meili:stats
+php bin/console meilisearch:stats
 ```
 
 Reports what the engine holds per index - document count, whether it is currently indexing, and the
 field distribution - which is the quickest way to tell a configuration problem from an empty index.
 
 ```sh
-php bin/console meili:compact
+php bin/console meilisearch:compact
 ```
 
 Asks Meilisearch to compact its database.

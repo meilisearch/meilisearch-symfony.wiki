@@ -43,9 +43,9 @@ To push settings and nothing else, without touching the documents:
 php bin/console meilisearch:update-settings
 ```
 
-> **This command has no `meili:` alias.** Every other command in the bundle declares one -
-> `meili:import`, `meili:create`, `meili:clear`, `meili:delete`, `meili:stats`, `meili:compact` -
-> and this one does not, so `meili:update-settings` is "command not found".
+> This command declares no `meili:` alias, and that is the shape to copy rather than a gap. It was
+> added after [#280](https://github.com/meilisearch/meilisearch-symfony/issues/280) renamed the
+> commands to the `meilisearch:` prefix, so there was no earlier name for an alias to keep working.
 
 Settings are also pushed as part of creating indexes or importing documents.
 If you need to be explicit, you can provide the `--update-settings` option.
